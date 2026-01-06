@@ -19,7 +19,6 @@ namespace BMKOtel.Data_Access
             client = FirebaseConfig.GetFirebaseClient();
         }
 
-        // YENİ MÜŞTERİ EKLE
         public async Task<string> Ekle(Customer Customer)
         {
             var test = await client
@@ -34,7 +33,7 @@ namespace BMKOtel.Data_Access
                     .Child("Customer")
                     .PostAsync(Customer);
 
-                return result.Key; // Firebase'in otomatik oluşturduğu ID
+                return result.Key; 
             }
             catch (Exception ex)
             {
@@ -42,7 +41,7 @@ namespace BMKOtel.Data_Access
             }
         }
 
-        // TÜM MÜŞTERİLERİ GETİR
+       
         public async Task<List<Customer>> TumunuGetir()
         {
             try
@@ -67,7 +66,7 @@ namespace BMKOtel.Data_Access
             }
         }
 
-        // TC'YE GÖRE MÜŞTERİ ARA
+       
         public async Task<Customer> TcIleAra(string tc)
         {
             try
@@ -81,7 +80,7 @@ namespace BMKOtel.Data_Access
             }
         }
 
-        // MÜŞTERİ SİL
+        
         public async Task<bool> Sil(string CustomerId)
         {
             try
@@ -98,7 +97,7 @@ namespace BMKOtel.Data_Access
             }
         }
 
-        // MÜŞTERİ GÜNCELLE
+       
         public async Task<bool> Guncelle(Customer customer)
         {
             try
@@ -115,7 +114,22 @@ namespace BMKOtel.Data_Access
             }
         }
 
-       
+        public async Task<List<Customer>> TumMusterileriGetir()
+        {
+            try
+            {
+                var result = await client
+                    .Child("Customer")
+                    .OnceAsync<Customer>();
+
+                return result.Select(x => x.Object).ToList();
+            }
+            catch
+            {
+                return new List<Customer>();
+            }
+        }
+
     }
 }
     

@@ -16,7 +16,7 @@ namespace BMKOtel.Entities
         public decimal Fiyat { get; set; }
         public DateTime GirisTarihi { get; set; }
         public DateTime CikisTarihi { get; set; }
-        //public DateTime KayitTarihi { get; set; } = DateTime.Now;
+       
     }
 }
     

@@ -12,7 +12,7 @@ namespace BMKOtel.Business
     {
         private readonly RoomDataAccess roomDataAccess = new RoomDataAccess();
         private readonly bool OdaDurumu;
-        //private object room;
+        
 
         public bool Durum { get; private set; }
 
@@ -21,7 +21,7 @@ namespace BMKOtel.Business
             roomDataAccess = new RoomDataAccess();
         }
 
-        // ODA EKLE
+        
         public async Task<bool> OdaEkle(Room room)
         {
             if (string.IsNullOrWhiteSpace(room.OdaNo))
@@ -33,7 +33,7 @@ namespace BMKOtel.Business
             if (room.Fiyat <= 0)
                 throw new ArgumentException("Fiyat 0'dan büyük olmalıdır!");
 
-            // Oda numarası kontrolü
+           
             var existingRoom = await roomDataAccess.OdaGetir(room.OdaNo);
             if (existingRoom != null)
                 throw new ArgumentException("Bu oda numarası zaten kayıtlı!");
@@ -41,7 +41,7 @@ namespace BMKOtel.Business
             return await roomDataAccess.OdaEkle(room);
         }
 
-        // ODA SİL
+    
         public async Task<bool> OdaSil(string odaNo)
         {
             if (string.IsNullOrWhiteSpace(odaNo))
@@ -50,27 +50,27 @@ namespace BMKOtel.Business
             return await roomDataAccess.OdaSil(odaNo);
         }
 
-        // TÜM ODALARI GETİR
+       
         public async Task<List<Room>> OdaListele()
         {
             return await roomDataAccess.TumOdalariGetir();
         }
 
-        // BOŞ ODALARI GETİR
+      
         public async Task<List<Room>> BosOdalar()
         {
             var tumOdalar = await roomDataAccess.TumOdalariGetir();
             return tumOdalar.Where(o => OdaDurumu).ToList();
         }
 
-        // DOLU ODALARI GETİR
+      
         public async Task<List<Room>> DoluOdalar()
         {
             var tumOdalar = await roomDataAccess.TumOdalariGetir();
             return tumOdalar.Where(O => OdaDurumu).ToList();
         }
 
-        // ODA DURUMU GÜNCELLE
+       
         public async Task<bool> OdaDurumDegistir(string odaNo, bool yeniDurum)
         {
             if (string.IsNullOrWhiteSpace(odaNo))
@@ -79,7 +79,6 @@ namespace BMKOtel.Business
             return await roomDataAccess.OdaDurumGuncelle(odaNo, yeniDurum);
         }
 
-        // ODA TİPİNE GÖRE FİYAT GETİR
         public async Task<decimal> OdaTipineGoreFiyat(string odaTipi)
         {
             var odalar = await roomDataAccess.TumOdalariGetir();

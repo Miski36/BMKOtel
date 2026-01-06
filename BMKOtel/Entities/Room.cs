@@ -13,9 +13,6 @@ namespace BMKOtel.Entities
         public decimal Fiyat { get; set; }
         public bool OdaDurumu { get; set; } // true = dolu, false = boş
 
-      //  public static implicit operator Room(Room v)
-       // {
-         //   throw new NotImplementedException();
-      //  }
+      
     }
 }
